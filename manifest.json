@@ -1,0 +1,48 @@
+{
+  "manifest_version": 3,
+  "name": "Paper Explainer",
+  "version": "1.1.0",
+  "description": "Hover previews for key terms, citations and equations in research papers, plus on-device AI explanations of any text you select.",
+  "minimum_chrome_version": "138",
+  "permissions": ["activeTab", "scripting", "storage"],
+  "host_permissions": ["https://api.semanticscholar.org/*"],
+  "optional_host_permissions": ["https://*/*", "http://*/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "Paper Explainer"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://arxiv.org/abs/*",
+        "https://arxiv.org/html/*",
+        "https://ar5iv.labs.arxiv.org/html/*",
+        "https://ar5iv.org/*",
+        "https://www.semanticscholar.org/paper/*",
+        "https://dl.acm.org/doi/*",
+        "https://www.sciencedirect.com/science/article/*",
+        "https://www.nature.com/articles/*",
+        "https://link.springer.com/*",
+        "https://pmc.ncbi.nlm.nih.gov/articles/*",
+        "https://pubmed.ncbi.nlm.nih.gov/*",
+        "https://ieeexplore.ieee.org/document/*",
+        "https://openreview.net/forum*",
+        "https://www.biorxiv.org/content/*",
+        "https://www.medrxiv.org/content/*",
+        "https://journals.plos.org/*",
+        "https://pubs.aip.org/*",
+        "https://onlinelibrary.wiley.com/doi/*",
+        "https://www.science.org/doi/*",
+        "https://aclanthology.org/*",
+        "https://www.frontiersin.org/*",
+        "https://www.mdpi.com/*"
+      ],
+      "js": ["content/content.js"],
+      "css": ["content/content.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}

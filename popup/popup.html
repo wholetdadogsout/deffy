@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="light dark">
+  <title>Paper Explainer</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <section class="header">
+  <!-- <header> -->
+    <h1>Paper Explainer</h1>
+    <p class="sub">Definitions and explanations for research papers, from Chrome's on-device AI.</p>
+  <!-- </header> -->
+  </section>
+
+  <!-- <section aria-labelledby="ai-title">
+    <h2 id="ai-title">On-device AI</h2>
+    <p id="ai-status" class="status" role="status">Checking…</p>
+    <button id="download" type="button" hidden>Download model (one time)</button>
+    <progress id="download-progress" max="1" value="0" hidden></progress>
+  </section> -->
+
+  <section class="page" aria-labelledby="page-title">
+    <h2 id="page-title">This page</h2>
+    <p id="page-status" class="status" role="status">Checking…</p>
+    <div class="actions">
+      <button id="annotate" type="button" hidden>Find key terms on this page</button>
+      <button id="open-html" type="button" class="secondary" hidden>Open the HTML version</button>
+    </div>
+    <label id="site-row" class="toggle" hidden>
+      <input id="site-toggle" type="checkbox">
+      <span>Always run on <strong id="site-name"></strong></span>
+    </label>
+  </section>
+
+  <section class="settings" aria-labelledby="settings-title">
+    <h2 id="settings-title">Settings</h2>
+    <label class="toggle">
+      <input id="auto" type="checkbox">
+      <span>Find key terms automatically when a paper opens</span>
+    </label>
+    <p class="tip">Tip: select any text in a paper, then click the <span aria-hidden="true">✦</span> button for an explanation.</p>
+  </section>
+
+  <script src="popup.js"></script>
+</body>
+</html>

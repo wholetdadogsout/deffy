@@ -1,0 +1,36 @@
+/* Terms the extension found in the abstract and introduction.
+   Everything else the extension shows lives in a shadow root. */
+.pdx-term {
+  text-decoration: underline dotted #6366f1d9;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+  cursor: help;
+  border-radius: 2px;
+  transition: background-color 0.15s;
+}
+
+/* Briefly highlights an equation after "Go to equation". */
+.pdx-flash {
+  border-radius: 6px;
+  animation: pdx-flash 2s ease-out;
+}
+
+@keyframes pdx-flash {
+  0%, 30% { background-color: rgb(99 102 241 / 0.25); box-shadow: 0 0 0 6px rgb(99 102 241 / 0.25); }
+  100% { background-color: transparent; box-shadow: 0 0 0 6px transparent; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pdx-flash {
+    animation: none;
+    outline: 3px solid rgb(99 102 241 / 0.6);
+    outline-offset: 4px;
+  }
+}
+
+.pdx-term:hover,
+.pdx-term:focus-visible,
+.pdx-term.pdx-active {
+  background-color: rgb(99 102 241 / 0.14);
+  outline: none;
+}

@@ -83,6 +83,10 @@ header + section {
   background: var(--orange);
 }
 
+.ai {
+  background: var(--blue);
+}
+
 .header {
     background: var(--yellow);
 }

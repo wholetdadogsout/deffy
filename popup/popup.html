@@ -3,23 +3,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="color-scheme" content="light dark">
-  <title>Paper Explainer</title>
+  <title>Deffy</title>
   <link rel="stylesheet" href="popup.css">
 </head>
 <body>
   <section class="header">
   <!-- <header> -->
-    <h1>Paper Explainer</h1>
+    <h1>Deffy</h1>
     <p class="sub">Definitions and explanations for research papers, from Chrome's on-device AI.</p>
   <!-- </header> -->
   </section>
 
-  <!-- <section aria-labelledby="ai-title">
+  <!-- Shown only while Chrome's on-device model isn't ready (see popup.js). -->
+  <section id="ai-section" class="ai" aria-labelledby="ai-title" hidden>
     <h2 id="ai-title">On-device AI</h2>
     <p id="ai-status" class="status" role="status">Checking…</p>
     <button id="download" type="button" hidden>Download model (one time)</button>
     <progress id="download-progress" max="1" value="0" hidden></progress>
-  </section> -->
+  </section>
 
   <section class="page" aria-labelledby="page-title">
     <h2 id="page-title">This page</h2>

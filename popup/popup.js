@@ -4,6 +4,7 @@ const MODEL_OPTIONS = {
 };
 
 const $ = (id) => document.getElementById(id);
+const aiSection = $('ai-section');
 const aiStatus = $('ai-status');
 const downloadBtn = $('download');
 const downloadProgress = $('download-progress');
@@ -23,27 +24,29 @@ function setText(node, text, tone = 'info') {
 }
 
 // --- On-device AI --------------------------------------------------------------
-// Optional: this part runs only when popup.html has the "On-device AI" section.
+// The section stays hidden once the model is ready. It only appears when the
+// model is missing, still downloading or unsupported, so new users can set it up.
 
 async function checkModel() {
   if (!('LanguageModel' in globalThis)) {
-    setText(aiStatus, 'Not available in this browser. Paper Explainer needs desktop Chrome 138 or newer.', 'error');
+    aiSection.hidden = false;
+    setText(aiStatus, 'Not available in this browser. Deffy needs desktop Chrome 138 or newer.', 'error');
     return;
   }
   const availability = await LanguageModel.availability(MODEL_OPTIONS);
-  if (availability === 'available') {
-    setText(aiStatus, 'Ready. It runs on your computer and is free. Nothing is sent anywhere unless you ask: opening a citation that has no link looks its title up on Semantic Scholar, and "Watch a video" searches YouTube for the term.', 'success');
-  } else if (availability === 'unavailable') {
+  if (availability === 'available') return; // ready: keep the section out of the way
+  aiSection.hidden = false;
+  if (availability === 'unavailable') {
     setText(aiStatus, 'This device doesn\'t meet Chrome\'s requirements for on-device AI (enough disk space, memory and a supported GPU or CPU). Details: chrome://on-device-internals', 'error');
   } else {
     setText(aiStatus, availability === 'downloading'
       ? 'Chrome is downloading the model. Click below to follow its progress.'
-      : 'Chrome\'s on-device model needs a one-time download (several GB) before Paper Explainer can work.');
+      : 'Chrome\'s on-device model needs a one-time download (several GB) before Deffy can work.');
     downloadBtn.hidden = false;
   }
 }
 
-downloadBtn?.addEventListener('click', async () => {
+downloadBtn.addEventListener('click', async () => {
   downloadBtn.disabled = true;
   downloadProgress.hidden = false;
   setText(aiStatus, 'Downloading… You can close this popup; Chrome keeps downloading.');
@@ -118,7 +121,7 @@ async function checkPage() {
   const url = tab?.url ?? '';
 
   if (!/^https?:/.test(url)) {
-    setText(pageStatus, 'Open a paper\'s web page (for example on arXiv) to use Paper Explainer.');
+    setText(pageStatus, 'Open a paper\'s web page (for example on arXiv) to use Deffy.');
     return;
   }
 
@@ -190,7 +193,10 @@ async function init() {
   const { autoAnnotate = true } = await chrome.storage.sync.get('autoAnnotate');
   autoToggle.checked = autoAnnotate;
   await Promise.all([
-    aiStatus && checkModel().catch((err) => setText(aiStatus, `Couldn't check: ${err.message}`, 'error')),
+    checkModel().catch((err) => {
+      aiSection.hidden = false;
+      setText(aiStatus, `Couldn't check Chrome's on-device AI: ${err.message}`, 'error');
+    }),
     checkPage().catch((err) => setText(pageStatus, `Couldn't check this page: ${err.message}`, 'error')),
   ]);
 }

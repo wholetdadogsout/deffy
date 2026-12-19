@@ -1,4 +1,4 @@
-// Paper Explainer content script.
+// Deffy content script.
 // 1. Finds the abstract and introduction, asks the on-device model (through the
 //    service worker) for key terms and definitions, and turns each term into a
 //    hover link that shows its definition.
@@ -303,7 +303,7 @@
 
   function friendlyError(response) {
     if (response.code === 'needs-download') {
-      return 'Chrome\'s on-device AI isn\'t set up yet. Click the Paper Explainer icon in the toolbar and choose Download model (one time).';
+      return 'Chrome\'s on-device AI isn\'t set up yet. Click the Deffy icon in the toolbar and choose Download model (one time).';
     }
     if (response.code === 'unavailable') {
       return 'Chrome\'s on-device AI isn\'t available in this browser or on this device.';
@@ -398,13 +398,13 @@
         if (response?.error) {
           if (['needs-download', 'unavailable', 'disconnected'].includes(response.code)) {
             const message = response.code === 'disconnected'
-              ? 'Paper Explainer was updated. Reload the page to use it.'
+              ? 'Deffy was updated. Reload the page to use it.'
               : friendlyError(response);
             setState('error', message);
             ui.showPill(message, { tone: 'error' });
             return;
           }
-          console.warn('[Paper Explainer] passage skipped:', response.error);
+          console.warn('[Deffy] passage skipped:', response.error);
           failures++;
           continue;
         }
@@ -1320,7 +1320,7 @@
     port.onDisconnect.addListener(() => {
       if (finished || explainPort !== port) return;
       ui.explainBody.replaceChildren(el('p', { class: 'error' },
-        'Lost the connection to Paper Explainer. If you just updated it, reload the page.'));
+        'Lost the connection to Deffy. If you just updated it, reload the page.'));
       ui.explainStatus.textContent = '';
     });
 
@@ -1338,7 +1338,7 @@
 
   window.addEventListener('resize', hideSelectionButton);
 
-  // Minimal, safe Markdown: paragraphs, bullet lists, **bold**, `code`.
+  // Minimal, safe Markdown: paragraphs, bullet lists, **bold**, *italics*, `code`.
   function renderMarkdown(container, markdown) {
     container.replaceChildren();
     let list = null;
@@ -1382,10 +1382,12 @@
   }
 
   function appendInline(parent, text) {
-    for (const part of text.split(/(\*\*[^*]+\*\*|`[^`]+`)/)) {
+    for (const part of text.split(/(\*\*[^*]+\*\*|\*[^*\s][^*]*\*|`[^`]+`)/)) {
       if (!part) continue;
       if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
         parent.append(el('strong', {}, part.slice(2, -2)));
+      } else if (part.startsWith('*') && part.endsWith('*') && part.length > 2) {
+        parent.append(el('em', {}, part.slice(1, -1)));
       } else if (part.startsWith('`') && part.endsWith('`') && part.length > 2) {
         parent.append(el('code', {}, part.slice(1, -1)));
       } else {
@@ -1412,7 +1414,7 @@
       const { autoAnnotate = true } = await chrome.storage.sync.get('autoAnnotate');
       if (autoAnnotate) await annotate();
     } catch (err) {
-      console.error('[Paper Explainer] failed to start:', err);
+      console.error('[Deffy] failed to start:', err);
     }
   })();
 })();
